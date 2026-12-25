@@ -40,19 +40,19 @@ module alu (
 
   sll sll1 (
     .operand1(operand1),
-    .shift2(operand2),
+    .shift2(operand2[4:0]),
     .result(next_sll)
   );
 
   sra sra1 (
     .operand1(operand1),
-    .shift2(operand2),
+    .shift2(operand2[4:0]),
     .result(next_sra)
   );
 
   srl srl1 (
     .operand1(operand1),
-    .shift2(operand2),
+    .shift2(operand2[4:0]),
     .result(next_srl)
   );
 
@@ -80,17 +80,18 @@ module alu (
 
   always @(*) begin
     case (opcode)
-      4'b0000: result = next_sum; zero = (next_sum == 32'b0);
-      4'b0001: result = next_sub; zero = (next_sub == 32'b0);
-      4'b0010: result = next_sll; zero = (next_sll == 32'b0);
-      4'b0011: result = next_slt; zero = (next_slt == 1'b0);
-      4'b0100: result = next_sltu; zero = (next_sltu == 1'b0);
-      4'b0101: result = next_xor; zero = (next_xor == 32'b0);
-      4'b0110: result = next_srl; zero = (next_srl == 32'b0);
-      4'b0111: result = next_sra; zero = (next_sra == 32'b0);
-      4'b1000: result = next_or; zero = (next_or == 32'b0);
-      4'b1001: result = next_and; zero = (next_and == 32'b0);
-      default: result = 32'b0; zero = 1'b1;
+      4'b0000: result = next_sum;
+      4'b0001: result = next_sub;
+      4'b0010: result = next_sll;
+      4'b0011: result = {31'b0, next_slt};
+      4'b0100: result = {31'b0, next_sltu};
+      4'b0101: result = next_xor;
+      4'b0110: result = next_srl;
+      4'b0111: result = next_sra;
+      4'b1000: result = next_or;
+      4'b1001: result = next_and;
+      default: result = 32'b0;
     endcase
+    zero = (result == 32'b0);
   end
 endmodule

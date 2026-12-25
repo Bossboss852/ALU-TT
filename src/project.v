@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_alu (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -15,12 +15,12 @@ module tt_um_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
-  assign uio_oe = 1'b0;
+  assign uio_oe = 8'b0;
   reg [31:0] operand1;
   reg [31:0] operand2;
   reg [3:0] op_code;
   wire [31:0] result;
-  reg [31:0] held_result;
+  reg [31:8] held_result;
   wire zero;
   reg held_zero;
   reg [2:0] counter;
@@ -40,17 +40,17 @@ module tt_um_example (
       operand1 <= 32'd0;
       operand2 <= 32'd0;
       op_code <= 4'd0;
-      held_result <= 32'd0;
+      held_result <= 24'd0;
       counter <= 3'd0;
       uo_out1 <= 8'd0;
       held_zero <= 1'b0;
-    else begin
+    end else begin
       counter[0] <= ~counter[2]&~counter[0];
       counter[1] <= counter[1]^counter[0];
       counter[2] <= counter[1]&counter[0];
       case (counter)
         3'b000 : begin
-          held_result <= result;
+          held_result <= result[31:8];
           held_zero <= zero;
           operand1[15:0] <= {ui_in, uio_in};
           uo_out1 <= result[7:0];
@@ -69,13 +69,14 @@ module tt_um_example (
         end
         3'b100 : begin
           op_code <= ui_in[3:0];
-          uo_out1 <= held_zero;
+          uo_out1 <= {7'b0, held_zero};
         end
+        default: uo_out1 <= 8'b0;
       endcase
     end
   end
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, rst_n, uio_out, 1'b0};
-
+  wire _unused = &{ena, 1'b0};
+  assign uio_out = 8'b0;
 endmodule

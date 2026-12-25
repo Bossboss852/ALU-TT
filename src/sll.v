@@ -2,7 +2,7 @@
 
 module sll (
     input wire [31:0] operand1,
-    input wire [31:0] shift2,
+    input wire [4:0] shift2,
     output wire [31:0] result
 );
 
