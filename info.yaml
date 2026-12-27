@@ -5,7 +5,7 @@ project:
   discord:      "Orewoah"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Combinational ALU with bit loader to make it compatible with Tiny Tapeout I/O"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
@@ -28,35 +28,30 @@ project:
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
-  # Inputs
-  ui[0]: "operand inputs / opcode"
-  ui[1]: "operand inputs / opcode"
-  ui[2]: "operand inputs / opcode"
-  ui[3]: "operand inputs / opcode"
-  ui[4]: "operand inputs / opcode"
-  ui[5]: "operand inputs / opcode"
-  ui[6]: "operand inputs / opcode"
-  ui[7]: "operand inputs / opcode"
-
-  # Outputs
-  uo[0]: "result"
-  uo[1]: "result"
-  uo[2]: "result"
-  uo[3]: "result"
-  uo[4]: "result"
-  uo[5]: "result"
-  uo[6]: "result"
-  uo[7]: "result"
-
-  # Bidirectional pins
-  uio[0]: "operand inputs / opcode"
-  uio[1]: "operand inputs / opcode"
-  uio[2]: "operand inputs / opcode"
-  uio[3]: "operand inputs / opcode"
-  uio[4]: "operand inputs / opcode"
-  uio[5]: "operand inputs / opcode"
-  uio[6]: "operand inputs / opcode"
-  uio[7]: "operand inputs / opcode"
-
+  ui[0]: "data8/24, opcode0"
+  ui[1]: "data9/25, opcode1"
+  ui[2]: "data10/26, opcode2"
+  ui[3]: "data11/27, opcode3"
+  ui[4]: "data12/28"
+  ui[5]: "data13/29"
+  ui[6]: "data14/30"
+  ui[7]: "data15/31"
+  uo[0]: "result bit / zero flag"
+  uo[1]: "result bit 1"
+  uo[2]: "result bit 2"
+  uo[3]: "result bit 3"
+  uo[4]: "result bit 4"
+  uo[5]: "result bit 5"
+  uo[6]: "result bit 6"
+  uo[7]: "result bit 7"
+  uio[0]: "data0/16"
+  uio[1]: "data1/17"
+  uio[2]: "data2/18"
+  uio[3]: "data3/19"
+  uio[4]: "data4/20"
+  uio[5]: "data5/21"
+  uio[6]: "data6/22"
+  uio[7]: "data7/23"
+  
 # Do not change!
 yaml_version: 6
