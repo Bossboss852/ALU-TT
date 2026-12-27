@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+A 32 bit ALU with a bit loader to have it be compatible with the tiny tapeout UI>
 
 ## How to test
 
-Explain how to use your project
+It is a combinational ALU, so simple mathematics are a good way to test.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+N/A
