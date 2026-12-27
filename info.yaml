@@ -19,8 +19,8 @@ project:
   source_files:
     - "project.v"
     - "alu.v"
-    - "fa32.v"
-    - "fa.v"
+    - "full_adder32.v"
+    - "full_adder.v"
     - "sll.v"
     - "srl.v"
     - "sra.v"
